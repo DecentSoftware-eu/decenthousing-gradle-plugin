@@ -1,0 +1,44 @@
+plugins {
+    id 'groovy-gradle-plugin'
+    id 'maven-publish'
+}
+
+group = 'me.zort.housing'
+version = project.findProperty('version') ?: 'unspecified'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+    gradlePluginPortal()
+}
+
+dependencies {
+    implementation 'com.gradleup.shadow:com.gradleup.shadow.gradle.plugin:9.6.1'
+}
+
+gradlePlugin {
+    plugins {
+        housingFeature {
+            id = 'me.zort.housing.feature'
+            implementationClass = 'me.zort.housing.gradle.HousingFeaturePlugin'
+        }
+    }
+}
+
+publishing {
+    repositories {
+        maven {
+            name = 'GitHubPackages'
+            url = uri("https://maven.pkg.github.com/${System.getenv('GITHUB_REPOSITORY') ?: 'DecentSoftware-eu/housing-gradle-plugin'}")
+            credentials {
+                username = System.getenv('GITHUB_ACTOR') ?: project.findProperty('gpr.user')
+                password = System.getenv('GITHUB_TOKEN') ?: project.findProperty('gpr.key')
+            }
+        }
+    }
+}
