@@ -20,7 +20,6 @@ class HousingFeaturePlugin implements Plugin<Project> {
         project.tasks.named('jar').configure { jar ->
             jar.archiveClassifier.set('thin')
         }
-
         project.tasks.named('shadowJar').configure { shadowJar ->
             shadowJar.archiveClassifier.set('')
             shadowJar.exclude(HousingShading.JAR_EXCLUSIONS)
@@ -28,16 +27,6 @@ class HousingFeaturePlugin implements Plugin<Project> {
 
             HousingShading.ABI_RELOCATIONS.each { from, to ->
                 shadowJar.relocate(from, "${HousingShading.ABI_RELOCATION_BASE}.${to}")
-            }
-        }
-
-        project.afterEvaluate {
-            def privateBase = "${project.group}.${project.name.replace('-', '.')}.libs"
-
-            project.tasks.named('shadowJar').configure { shadowJar ->
-                HousingShading.INTERNAL_RELOCATIONS.each { from, to ->
-                    shadowJar.relocate(from, "${privateBase}.${to}")
-                }
             }
         }
     }
