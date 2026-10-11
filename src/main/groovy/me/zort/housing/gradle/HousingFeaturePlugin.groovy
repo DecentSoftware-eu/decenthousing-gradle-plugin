@@ -33,8 +33,11 @@ class HousingFeaturePlugin implements Plugin<Project> {
 
         project.afterEvaluate {
             def privateBase = "${project.group}.${project.name.replace('-', '.')}.libs"
-            HousingShading.INTERNAL_RELOCATIONS.each { from, to ->
-                shadowJar.relocate(from, "${privateBase}.${to}")
+
+            project.tasks.named('shadowJar').configure { shadowJar ->
+                HousingShading.INTERNAL_RELOCATIONS.each { from, to ->
+                    shadowJar.relocate(from, "${privateBase}.${to}")
+                }
             }
         }
     }
