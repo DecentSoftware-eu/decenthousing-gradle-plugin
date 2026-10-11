@@ -37,7 +37,6 @@ jobs:
             VERSION="${{ inputs.version }}"
           else
             TAG="${{ github.event.release.tag_name }}"
-            # Odstraní počáteční 'v' z tagu pokud existuje (např. v1.0.0 -> 1.0.0)
             VERSION="${TAG#v}"
           fi
           echo "VERSION=${VERSION}" >> $GITHUB_OUTPUT
